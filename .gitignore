@@ -8,3 +8,4 @@ coverage/
 .vercel/
 app-password
 firebasesdk
+eventify-66020-firebase-adminsdk-fbsvc-*.json
