@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #03071e;
+    color: #f8f8f8;
+    margin: 0;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 active:bg-brand-400 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-transparent border border-brand-600 hover:bg-brand-900 text-brand-300 font-semibold px-6 py-3 rounded-lg transition-all duration-150 disabled:opacity-50 flex items-center justify-center gap-2;
+  }
+  .btn-ghost {
+    @apply bg-transparent hover:bg-brand-900 text-brand-200 font-medium px-4 py-2 rounded-lg transition-all duration-150 flex items-center justify-center gap-2;
+  }
+  .input {
+    @apply w-full bg-brand-950 border border-brand-800 focus:border-brand-400 focus:ring-1 focus:ring-brand-400 text-white placeholder-brand-700 rounded-lg px-4 py-3 outline-none transition-all duration-150 text-sm;
+  }
+  .label {
+    @apply block text-brand-200 text-sm font-medium mb-1.5;
+  }
+  .card {
+    @apply bg-brand-900 border border-brand-800 rounded-xl p-6;
+  }
+  .badge-live {
+    @apply inline-flex items-center gap-1 bg-green-900/50 text-green-400 border border-green-700/50 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+  .badge-upcoming {
+    @apply inline-flex items-center gap-1 bg-brand-900 text-brand-200 border border-brand-700 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+  .badge-closed {
+    @apply inline-flex items-center gap-1 bg-gray-800 text-gray-400 border border-gray-700 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+  .badge-draft {
+    @apply inline-flex items-center gap-1 bg-yellow-900/40 text-yellow-400 border border-yellow-700/40 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+  .stat-card {
+    @apply bg-brand-900/60 border border-brand-800 rounded-xl p-5;
+  }
+  .page-title {
+    @apply text-2xl font-heading font-bold text-white mb-1;
+  }
+  .page-sub {
+    @apply text-brand-300 text-sm;
+  }
+  .section-title {
+    @apply text-lg font-heading font-semibold text-white mb-4;
+  }
+  .divider {
+    @apply border-t border-brand-800 my-6;
+  }
+  .spinner {
+    @apply w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin;
+  }
+}

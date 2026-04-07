@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && request.auth.token.role == role;
+    }
+
+    function hasAnyRole(roles) {
+      return isAuthenticated() && request.auth.token.role in roles;
+    }
+
+    function isSuperAdmin() {
+      return hasRole('superadmin');
+    }
+
+    function sameTenant(tenantId) {
+      return isAuthenticated() && request.auth.token.tenantId == tenantId;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Tenants
+    match /tenants/{tenantId} {
+      allow read: if isAuthenticated();
+      allow create: if isSuperAdmin();
+      allow update: if isSuperAdmin() || (sameTenant(tenantId) && hasAnyRole(['admin','organiser']));
+      allow delete: if isSuperAdmin();
+    }
+
+    // Users
+    match /users/{uid} {
+      allow read: if isOwner(uid) || hasAnyRole(['admin','organiser','superadmin']);
+      allow create: if isAuthenticated();
+      allow update: if isOwner(uid) || hasAnyRole(['admin','superadmin']);
+      allow delete: if isSuperAdmin();
+    }
+
+    // Events
+    match /events/{eventId} {
+      allow read: if resource.data.status == 'published'
+        || (isAuthenticated() && sameTenant(resource.data.tenantId))
+        || isSuperAdmin();
+      allow create: if hasAnyRole(['organiser','admin','superadmin']);
+      allow update: if (hasAnyRole(['organiser','admin','superadmin'])
+        && (sameTenant(resource.data.tenantId) || isSuperAdmin()));
+      allow delete: if (hasAnyRole(['admin','superadmin'])
+        && (sameTenant(resource.data.tenantId) || isSuperAdmin()));
+    }
+
+    // Registrations
+    match /registrations/{regId} {
+      allow read: if isOwner(resource.data.attendeeUid)
+        || (hasAnyRole(['organiser','admin','superadmin'])
+          && (sameTenant(resource.data.tenantId) || isSuperAdmin()));
+      allow create: if isAuthenticated();
+      allow update: if hasAnyRole(['organiser','admin','superadmin','volunteer'])
+        && (sameTenant(resource.data.tenantId) || isSuperAdmin());
+      allow delete: if isSuperAdmin();
+    }
+
+    // Tickets
+    match /tickets/{ticketId} {
+      allow read: if isOwner(resource.data.attendeeUid)
+        || hasAnyRole(['volunteer','organiser','admin','superadmin']);
+      allow create: if isAuthenticated();
+      allow update: if hasAnyRole(['volunteer','organiser','admin','superadmin'])
+        && (sameTenant(resource.data.tenantId) || isSuperAdmin());
+      allow delete: if isSuperAdmin();
+    }
+  }
+}
