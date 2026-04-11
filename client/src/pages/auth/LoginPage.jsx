@@ -102,9 +102,9 @@ export default function LoginPage() {
     <div className="min-h-screen bg-brand-950 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="font-heading font-extrabold text-2xl tracking-widest text-brand-600">EVENTIFY</Link>
+          <Link to="/" className="font-heading font-extrabold text-2xl tracking-widest text-brand-600">SMARTSTAMP</Link>
           <h1 className="text-white font-heading font-bold text-2xl mt-4">Sign in</h1>
-          <p className="text-brand-400 text-sm mt-1">Welcome back to Eventify</p>
+          <p className="text-brand-400 text-sm mt-1">Welcome back to SmartStamp</p>
         </div>
 
         <div className="bg-brand-900 border border-brand-800 rounded-2xl overflow-hidden">

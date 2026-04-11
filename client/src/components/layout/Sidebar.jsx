@@ -39,7 +39,7 @@ export default function Sidebar() {
   return (
     <aside className="w-60 min-h-screen bg-brand-900 border-r border-brand-800 flex flex-col">
       <div className="px-5 py-5 border-b border-brand-800">
-        <span className="font-heading font-extrabold text-lg tracking-widest text-brand-600">EVENTIFY</span>
+        <span className="font-heading font-extrabold text-lg tracking-widest text-brand-600">SmartStamp</span>
         <p className="text-brand-500 text-xs mt-0.5 capitalize">{user?.role} portal</p>
       </div>
 

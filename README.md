@@ -1,4 +1,4 @@
-# Eventify — College Event Registration & Ticketing Platform
+# SmartStamp — College Event Registration & Ticketing Platform
 
 > A production-ready multi-tenant SaaS platform for college event management. Automated registrations, Razorpay payments, QR-coded tickets, volunteer scanner, and live analytics — all in one platform.
 
@@ -22,7 +22,7 @@
 ## Project Structure
 
 ```
-eventify/
+smartstamp/
   client/          # React frontend (Vite)
   server/          # Node.js/Express backend
   firestore.rules  # Firestore security rules
@@ -43,8 +43,8 @@ eventify/
 ### Step 1 — Clone and install
 
 ```bash
-git clone https://github.com/yourusername/eventify.git
-cd eventify
+git clone https://github.com/yourusername/smartstamp.git
+cd smartstamp
 
 # Install server deps
 cd server && npm install
@@ -180,10 +180,10 @@ To make a user a superadmin: set `role: "superadmin"` directly in Firestore on t
 ### Backend — Railway
 
 1. Create account at [railway.app](https://railway.app)
-2. New Project → Deploy from GitHub → select `eventify/server`
+2. New Project → Deploy from GitHub → select `smartstamp/server`
 3. Set all environment variables from `server/.env.example` in the Railway Variables tab
 4. Railway auto-deploys on every push to `main`
-5. Note your Railway public domain (e.g. `eventify-server.up.railway.app`)
+5. Note your Railway public domain (e.g. `smartstamp-server.up.railway.app`)
 
 ### Frontend — Vercel
 
@@ -239,4 +239,4 @@ cd client && npm test
 
 ---
 
-Built by Naeshby Chifumbe · CT University · BCA 4th Semester
+Built by Naeshby (Brandon Tinashe Nyaruviro) · CT University · BCA 4th Semester

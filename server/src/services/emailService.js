@@ -22,7 +22,7 @@ function confirmationTemplate({ attendeeName, eventTitle, eventDate, eventVenue,
       <table width="580" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;max-width:580px;">
         <tr>
           <td style="background:#03071e;padding:28px 32px;text-align:center;">
-            <h1 style="color:#d00000;margin:0;font-size:28px;letter-spacing:2px;">EVENTIFY</h1>
+            <h1 style="color:#d00000;margin:0;font-size:28px;letter-spacing:2px;">SMARTSTAMP</h1>
             <p style="color:#faa307;margin:6px 0 0;font-size:13px;">Your ticket is confirmed!</p>
           </td>
         </tr>
@@ -71,7 +71,7 @@ function confirmationTemplate({ attendeeName, eventTitle, eventDate, eventVenue,
               <a href="${clientUrl}/my-tickets" style="background:#d00000;color:#ffffff;padding:14px 32px;text-decoration:none;border-radius:8px;font-size:15px;font-weight:600;display:inline-block;">View My Tickets</a>
             </div>
             <p style="color:#aaa;font-size:12px;text-align:center;margin:0;">
-              This is an automated email from Eventify. Please do not reply.
+              This is an automated email from SmartStamp. Please do not reply.
             </p>
           </td>
         </tr>
@@ -92,7 +92,7 @@ function reminderTemplate({ attendeeName, eventTitle, eventDate, eventVenue, tic
       <table width="580" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;max-width:580px;">
         <tr>
           <td style="background:#03071e;padding:28px 32px;text-align:center;">
-            <h1 style="color:#d00000;margin:0;font-size:28px;letter-spacing:2px;">EVENTIFY</h1>
+            <h1 style="color:#d00000;margin:0;font-size:28px;letter-spacing:2px;">SMARTSTAMP</h1>
             <p style="color:#faa307;margin:6px 0 0;font-size:13px;">Event reminder — tomorrow!</p>
           </td>
         </tr>
@@ -125,7 +125,7 @@ function paymentFailedTemplate({ attendeeName, eventTitle, clientUrl, eventId })
     <tr><td align="center">
       <table width="580" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;max-width:580px;">
         <tr><td style="background:#03071e;padding:28px 32px;text-align:center;">
-          <h1 style="color:#d00000;margin:0;font-size:28px;">EVENTIFY</h1>
+          <h1 style="color:#d00000;margin:0;font-size:28px;">SMARTSTAMP</h1>
         </td></tr>
         <tr><td style="padding:32px;">
           <h2 style="color:#03071e;">Hi ${attendeeName},</h2>
@@ -151,7 +151,7 @@ async function sendConfirmationEmail({ to, attendeeName, eventTitle, eventDate, 
   const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
 
   await transporter.sendMail({
-    from: `"Eventify" <${process.env.GMAIL_USER}>`,
+    from: `"SmartStamp" <${process.env.GMAIL_USER}>`,
     to,
     subject: `Your ticket for ${eventTitle} is confirmed!`,
     html: confirmationTemplate({ attendeeName, eventTitle, eventDate, eventVenue, ticketTypeName, amountPaid, ticketId, qrDataURL, clientUrl }),
@@ -171,7 +171,7 @@ async function sendReminderEmail({ to, attendeeName, eventTitle, eventDate, even
   const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
 
   await transporter.sendMail({
-    from: `"Eventify" <${process.env.GMAIL_USER}>`,
+    from: `"SmartStamp" <${process.env.GMAIL_USER}>`,
     to,
     subject: `Reminder: ${eventTitle} is tomorrow!`,
     html: reminderTemplate({ attendeeName, eventTitle, eventDate, eventVenue, ticketId, clientUrl }),
@@ -186,7 +186,7 @@ async function sendPaymentFailedEmail({ to, attendeeName, eventTitle, eventId })
   const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
 
   await transporter.sendMail({
-    from: `"Eventify" <${process.env.GMAIL_USER}>`,
+    from: `"SmartStamp" <${process.env.GMAIL_USER}>`,
     to,
     subject: `Payment unsuccessful — ${eventTitle}`,
     html: paymentFailedTemplate({ attendeeName, eventTitle, clientUrl, eventId }),

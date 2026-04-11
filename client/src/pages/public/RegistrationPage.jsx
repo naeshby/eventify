@@ -53,7 +53,7 @@ export default function RegistrationPage() {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: data.amount,
         currency: data.currency || 'INR',
-        name: 'Eventify',
+        name: 'SmartStamp',
         description: `${data.eventTitle} — ${data.ticketTypeName}`,
         order_id: data.orderId,
         prefill: { name: form.name, email: form.email, contact: form.phone },

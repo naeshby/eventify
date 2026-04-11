@@ -24,7 +24,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-40 bg-brand-950/95 backdrop-blur border-b border-brand-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <Link to="/" className="font-heading font-extrabold text-xl tracking-widest text-brand-600 hover:text-brand-500 transition-colors">
-          EVENTIFY
+          SmartStamp
         </Link>
 
         <div className="hidden md:flex items-center gap-6">

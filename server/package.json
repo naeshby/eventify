@@ -1,7 +1,7 @@
 {
-  "name": "eventify-server",
+  "name": "smartstamp-server",
   "version": "1.0.0",
-  "description": "Eventify backend — Node.js + Express + Firebase + Razorpay",
+  "description": "SmartStamp backend — Node.js + Express + Firebase + Razorpay",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

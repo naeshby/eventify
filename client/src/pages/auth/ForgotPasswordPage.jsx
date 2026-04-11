@@ -27,7 +27,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen bg-brand-950 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="font-heading font-extrabold text-2xl tracking-widest text-brand-600">EVENTIFY</Link>
+          <Link to="/" className="font-heading font-extrabold text-2xl tracking-widest text-brand-600">SMARTSTAMP</Link>
           <h1 className="text-white font-heading font-bold text-2xl mt-4">Reset password</h1>
           <p className="text-brand-400 text-sm mt-1">We'll send a reset link to your email</p>
         </div>

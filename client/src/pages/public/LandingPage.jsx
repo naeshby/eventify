@@ -34,7 +34,7 @@ export default function LandingPage() {
             <br />Attend.
           </h1>
           <p className="text-brand-300 text-lg sm:text-xl max-w-xl mx-auto mb-10 leading-relaxed">
-            Eventify automates college event management end-to-end — from registration and payments to QR ticketing and check-ins.
+            SmartStamp automates college event management end-to-end — from registration and payments to QR ticketing and check-ins.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/events" className="btn-primary text-base px-8 py-3 w-full sm:w-auto">
@@ -78,14 +78,14 @@ export default function LandingPage() {
       <section className="bg-gradient-to-r from-brand-900 to-brand-800 border-t border-b border-brand-700">
         <div className="max-w-2xl mx-auto px-4 py-16 text-center">
           <h2 className="font-heading font-bold text-3xl text-white mb-4">Ready to go digital?</h2>
-          <p className="text-brand-300 mb-8">Join 50+ colleges already running smarter events with Eventify.</p>
+          <p className="text-brand-300 mb-8">Join 50+ colleges already running smarter events with SmartStamp.</p>
           <Link to="/register" className="btn-primary text-base px-10 py-3 inline-flex">Get started free</Link>
         </div>
       </section>
 
       {/* Footer */}
       <footer className="border-t border-brand-900 px-4 py-8 text-center text-brand-600 text-xs">
-        © {new Date().getFullYear()} Eventify. Built with React, Node.js, Firebase & Razorpay.
+        © {new Date().getFullYear()} SmartStamp. Built with React, Node.js, Firebase & Razorpay.
       </footer>
     </div>
   );
